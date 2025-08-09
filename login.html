@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Innovent Solutions Inc.</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <!-- Roboto Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --username-color: rgba(30, 107, 119, 1);
+      --password-color: rgba(30, 107, 119, 1);
+      --checkbox-color: rgba(79, 212, 218, 1);
+      --button-color: rgba(133, 244, 244, 1);
+      --footer-color: rgba(100, 185, 189, 1);
+      --bg-light: #f4f4f4;
+      --bg-dark: #121212;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: url(bg.jpg) no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .login-container {
+      position: absolute;
+      top: 300px;
+      left: 300px;
+      border-radius: 20px;
+      padding: 40px 35px;
+      width: 500px;
+      height: 500px;
+      text-align: center;
+      border: 1px solid white;
+    }
+
+    .logo {
+      display: block;
+      margin: 0 auto 20px auto;
+      width: 200px;
+      position: relative;
+      top: 10px;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: white;
+    }
+
+    h2 {
+      font-size: 30px;
+      color: white;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .tagline em {
+      color: var(--checkbox-color);
+      font-size: 16px;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 10px 0;
+      position: relative;
+    }
+
+    .input-group i {
+      margin-right: 10px;
+      color: var(--checkbox-color);
+    }
+
+    .input-group input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-family: 'Roboto', sans-serif;
+      color: var(--bg-light);
+      background-color: transparent;
+    }
+
+    .input-group input::placeholder {
+      color: white;
+    }
+
+    .input-group .fa-eye,
+    .input-group .fa-eye-slash {
+      position: absolute;
+      right: 10px;
+      color: var(--checkbox-color);
+      cursor: pointer;
+    }
+
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      justify-content: start;
+      font-size: 14px;
+      margin: 12px 0;
+      color: white;
+    }
+
+    .checkbox-container input[type="checkbox"] {
+      accent-color: var(--checkbox-color);
+      margin-right: 8px;
+      width: 16px;
+      height: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: var(--button-color);
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 16px;
+      cursor: pointer;
+      color: #000;
+      margin-top: 10px;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      color: white;
+      background-color: var(--username-color);
+    }
+
+    .privacy {
+      font-size: 12px;
+      color: var(--checkbox-color);
+      margin-top: 14px;
+    }
+
+    .footer {
+      margin-top: 85px;
+      font-size: 16px;
+      color: var(--bg-light);
+      font-weight: 500;
+    }
+
+    .extra-links {
+      font-size: 16px;
+      margin-top: 15px;
+      color: var(--checkbox-color);
+    }
+
+    .extra-links p {
+      font-size: medium;
+      margin-left: 310px;
+    }
+
+    .extra-links a {
+      color: var(--checkbox-color);
+      text-decoration: none;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <img class="logo" src="logo.png" alt="Company Logo">
+    <h1>Log In</h1>
+    <div class="tagline">Built to <em>solve</em>. Ready to <em>serve</em>.</div>
+
+    <form id="loginForm">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="username" placeholder="Username" required>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" placeholder="Password" required>
+        <i class="fas fa-eye" id="togglePassword"></i>
+      </div>
+
+      <div class="checkbox-container">
+        <input type="checkbox" id="remember">
+        <label for="remember">Remember Me</label>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <div class="extra-links">
+        <p>Forgotten your password?</p>
+      </div>
+    </form>
+
+    <div class="footer">Privacy Policy | Terms & Conditions.</div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+      }
+
+      const loginForm = document.getElementById('loginForm');
+      const togglePassword = document.getElementById('togglePassword');
+      const passwordInput = document.getElementById('password');
+
+      // Toggle show/hide password
+      togglePassword.addEventListener('click', function () {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        this.classList.toggle('fa-eye-slash');
+      });
+
+      // Form submission handling
+      loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const username = document.getElementById('username').value.trim();
+        const password = passwordInput.value;
+        const universalPassword = "innoventsolutionsinc.2025";
+
+        if (!username || !password) {
+          alert("Please enter both username and password.");
+          return;
+        }
+
+        if (password === universalPassword) {
+          alert(` Welcome, ${username}! Redirecting...`);
+          window.location.href = "company-dashboard.html";
+        } else {
+          alert(" Invalid password.");
+        }
+      });
+    });
+  </script>
+</body>
+</html> 

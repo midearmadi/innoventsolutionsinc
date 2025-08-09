@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Innovent Solutions Inc. - Data Analyst Reports</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Chart.js and SheetJS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/xlsx.mini.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style/dist/xlsx.bundle.js"></script>
+
+  <!-- Roboto Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<style>
+  :root {
+    --viking: #4fd4da;
+    --blue-zodiac: #13254d;
+    --st-tropaz: #255598;
+    --cerulean-blue: #2661ae;
+    --ebony: #0e1321;
+    --lynch: #5c7488;
+    --light-gray: #f5f7fa;
+    --white: #ffffff;
+    --keppel: #329c9c;
+    --elm: #1e6b77;
+  }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    background-color: var(--light-gray);
+    color: var(--ebony);
+  }
+
+  header {
+    background: url(cover1.jpg);
+    color: white;
+    padding: 1rem 2rem;
+  }
+
+  .header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+  }
+
+  .header-content img {
+    height: 60px;
+    margin-right: 1rem;
+  }
+
+  .header-content h1 {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 30px;
+  }
+
+  .header-content p {
+    font-size: 16px;
+  }
+
+  .header-content em {
+    color: var(--viking);
+    font-weight: bold;
+  }
+
+  nav {
+    background-color: var(--blue-zodiac);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    padding: 13px 13px;
+    font-size: 1rem;
+  }
+
+  nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+  }
+
+  nav a:hover {
+    color: var(--white);
+  }
+
+  nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    left: 1rem;
+    width: 0;
+    height: 2px;
+    background-color: var(--keppel);
+    transition: width 0.4s ease-in-out;
+  }
+
+  nav a:hover::after {
+    width: calc(100% - 2rem);
+  }
+
+  nav a .nav-icon {
+    opacity: 0;
+    margin-left: 8px;
+    transform: translateX(-4px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  nav a:hover .nav-icon {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  main {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  .summary div {
+    background: var(--white);
+    border: 1px solid var(--lynch);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    width: 200px;
+    text-align: center;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--lynch);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  .card h2 {
+    color: black;
+  }
+
+  .chart-container {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  canvas {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+
+  th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--light-gray);
+  }
+
+  thead th {
+    background-color: var(--blue-zodiac);
+    color: var(--white);
+  }
+
+  tbody tr:hover {
+    background-color: #f0f8ff;
+  }
+
+  button {
+    background-color: var(--blue-zodiac);
+    color: var(--white);
+    border: none;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  button:hover {
+    background-color: var(--elm);
+  }
+
+  .export-btn {
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    transition: background 0.2s;
+  }
+
+  .export-btn:hover {
+    background-color: var(--keppel);
+  }
+
+  .profile-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .avatar-button {
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.4rem 0.6rem;
+    border-radius: 30px;
+    transition: background-color 0.2s ease;
+  }
+
+  .avatar-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .avatar-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: 3.2rem;
+    left: 0;
+    color: black;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    z-index: 100;
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.25s ease-in-out;
+  }
+
+
+  .dropdown-menu a {
+    display: block;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    background: transparent;
+  }
+
+  .dropdown-menu a:hover {
+    background: transparent;
+  }
+
+  .profile-dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .profile-btn {
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.3s ease;
+    background: transparent;
+  }
+
+  .profile-btn:hover {
+    background: transparent;
+  }
+
+  .profile-img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    left: 0;
+    background-color: var(--blue-zodiac);
+    min-width: 150px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 999;
+    border-radius: 6px;
+    overflow: hidden;
+    font-weight: bold;
+    font-family: 'Roboto', sans-serif;
+  }
+
+  .dropdown-content a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+  }
+
+  .dropdown-content a:hover {
+    background-color: var(--st-tropaz);
+  }
+
+  .show {
+    display: block;
+  }
+
+  .upload-btn {
+    display: inline-block;
+    background-color: var(--blue-zodiac);           
+    color: var(--white);                       
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 8px rgba(19, 37, 77, 0.15); 
+    position: relative;
+    overflow: hidden;
+  }
+
+  .upload-btn:hover {
+    background-color: var(--blue-zodiac);             
+    transform: scale(1.03);
+  }
+
+  .upload-btn input[type="file"] {
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+
+  }
+
+  footer {
+    font-size: 16px;
+    text-align: center;
+    color: var(--white);
+    padding: 10px 10px;
+    background: url(cover1.jpg);
+  }
+</style>
+
+</head>
+<body>
+  <header>
+    <div class="header-wrapper">
+      <div class="header-content">
+        <img src="logo.png" alt="Company Logo" />
+        <div>
+          <h1>Innovent Solutions Inc.</h1>
+          <p>Built to <em>solve</em>. Ready to <em>serve</em>.</p>
+        </div>
+      </div>
+      <div class="profile-toggle" style="display: none;">
+          <button onclick="toggleProfileMenu()" class="avatar-button">
+            <img src="./assets/profile.png" alt="User Avatar" class="avatar-img" />
+            <p id="user-name">Admin</p>
+            <i class="fas fa-caret-down"></i>
+          </button>
+          <div id="profile-menu" class="profile-menu">
+            <a href="#" onclick="logout()">Logout</a>
+          </div>
+      </div> <div class="profile-dropdown">
+      <button class="profile-btn" onclick="toggleProfileDropdown()">
+        <img src="profile.png" alt="User" class="profile-img" />
+        <span>Admin</span>
+        <i class="fas fa-caret-down"></i>
+      </button>
+
+      <div id="dropdownMenu" class="dropdown-content">
+        <a href="#">My Profile</a>
+        <a href="login.html" onclick="logout()">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#">Dashboard</a>
+    <a href="#">Reports</a>
+    <a href="#">Analytics</a>
+    <a href="#">Settings</a>
+
+    <label for="excelUpload" class="upload-btn">
+      <i class="fa-solid fa-upload"></i>
+      <input type="file" id="excelUpload" accept=".xlsx, .xls" />
+    </label>
+  </nav>
+  
+  <main>
+    <div class="summary">
+      <div><strong>Total Revenue</strong><p id="totalRevenue">₱0</p></div>
+      <div><strong>Total Profit</strong><p id="totalProfit">₱0</p></div>
+      <div><strong>Average Profit</strong><p id="averageProfit">₱0</p></div>
+      <div><strong>Top Department</strong><p id="topDepartment">N/A</p></div>
+    </div>
+
+    <section class="card">
+      <h2>Departmental Performance</h2>
+      <table id="deptTable">
+        <thead>
+          <tr>
+            <th>Department</th><th>Revenue (₱)</th><th>Expenses (₱)</th><th>Profit (₱)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <br />
+      <button onclick="exportTableToExcel('deptTable', 'Departmental Performance Report')" class="export-btn">
+        Export Table to Excel
+      </button>
+    </section>
+    <section class="card">
+      <h2>Department Revenue Breakdown</h2>
+      <div class="chart-container">
+        <canvas id="deptChart"></canvas>
+      </div>
+      <br />
+      <button onclick="downloadDeptChart()">Download Department Revenue Chart</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Innovent Solutions Inc. All Rights Reserved.</p>
+  </footer>
+
+  <script src="company-dashboard.js"></script>
+</body>
+</html>
